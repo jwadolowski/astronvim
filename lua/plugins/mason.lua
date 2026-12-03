@@ -2,11 +2,14 @@
 
 ---@type LazySpec
 return {
-  -- npm's min-release-age blocks fresh releases mason pins; relax for nvim-spawned npm only
+  -- npm min-release-age / pip uploaded-prior-to block fresh releases mason pins; relax for nvim-spawned installs only
   {
     "mason-org/mason.nvim",
     optional = true,
-    init = function() vim.env.npm_config_min_release_age = "0" end,
+    init = function()
+      vim.env.npm_config_min_release_age = "0"
+      vim.env.PIP_UPLOADED_PRIOR_TO = "P0D"
+    end,
   },
   -- Ensure groovy-language-server is installed via mason-lspconfig
   {
